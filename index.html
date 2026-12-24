@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Qureshi Abdul Imran Abdul Gaffar — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Space Grotesk', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            obsidian: {
+              bg: '#09090b',
+              surface: '#140c0e',
+              card: '#1a0f12',
+              border: '#451a1f',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Deep Obsidian + Subtle Crimson & Metallic Gold Ambient Grid */
+    body {
+      background-color: #09090b;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(220, 38, 38, 0.16), transparent 42%),
+        radial-gradient(circle at 85% 18%, rgba(245, 158, 11, 0.14), transparent 44%),
+        radial-gradient(circle at 50% 85%, rgba(185, 28, 28, 0.10), transparent 50%),
+        linear-gradient(to right, rgba(245, 158, 11, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(220, 38, 38, 0.045) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+    }
+
+    /* Rotating Geometric Ring Animations */
+    @keyframes spinCW {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spinCCW {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes corePulse {
+      0%, 100% { box-shadow: 0 0 18px rgba(56, 189, 248, 0.65), 0 0 42px rgba(56, 189, 248, 0.3), inset 0 0 14px rgba(255, 255, 255, 0.8); }
+      50% { box-shadow: 0 0 28px rgba(56, 189, 248, 0.9), 0 0 60px rgba(56, 189, 248, 0.45), inset 0 0 18px rgba(255, 255, 255, 0.95); }
+    }
+    @keyframes emberFloat {
+      0% { transform: translateY(0) translateX(0) scale(1); opacity: 0; }
+      15% { opacity: 0.7; }
+      85% { opacity: 0.3; }
+      100% { transform: translateY(-110vh) translateX(18px) scale(0.4); opacity: 0; }
+    }
+    @keyframes blinkCaret {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    .ring-outer { animation: spinCW 22s linear infinite; }
+    .ring-mid { animation: spinCCW 14s linear infinite; }
+    .ring-inner { animation: spinCW 8s linear infinite; }
+    .core-glow { animation: corePulse 2.8s ease-in-out infinite; }
+    .typing-caret { animation: blinkCaret 0.9s step-end infinite; }
+
+    /* Elevated Card Hover Glow */
+    .accent-card {
+      position: relative;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .accent-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(251, 191, 36, 0.65);
+      box-shadow: 0 12px 32px -12px rgba(220, 38, 38, 0.35), 0 0 18px rgba(245, 158, 11, 0.16);
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Floating Ember Particles */
+    .ember {
+      position: fixed;
+      bottom: -20px;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 1;
+      animation: emberFloat linear infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ring-outer, .ring-mid, .ring-inner, .core-glow, .ember, .typing-caret {
+        animation: none !important;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* Print-friendly output */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      .no-print, .ember {
+        display: none !important;
+      }
+      .print-surface {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        border-color: #cbd5e1 !important;
+        box-shadow: none !important;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      a {
+        color: #0f172a !important;
+        text-decoration: none !important;
+      }
+      h1, h2, h3, p, li, td, th, span {
+        color: #0f172a !important;
+      }
+    }
+  </style>
+</head>
+<body class="text-zinc-100 font-sans antialiased min-h-screen overflow-x-hidden selection:bg-amber-500/30 selection:text-amber-200">
+  <!-- Floating crimson & gold ember particles -->
+  <div id="embers-layer" class="no-print" aria-hidden="true"></div>
+
+  <!-- Toast feedback for copy actions -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="no-print fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200 rounded-xl border border-amber-400/50 bg-[#1a0f12]/95 px-4 py-3 text-sm font-medium text-amber-200 shadow-2xl backdrop-blur"
+  ></div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="no-print sticky top-0 z-40 border-b border-obsidian-border/90 bg-obsidian-bg/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+      <a href="#top" class="flex items-center gap-2.5 rounded-lg py-1 font-display text-sm sm:text-base font-bold tracking-tight text-amber-400 hover:text-amber-300 transition">
+        <span class="relative flex h-2.5 w-2.5">
+          <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-400 opacity-75"></span>
+          <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-amber-400"></span>
+        </span>
+        <span>Imran Qureshi</span>
+      </a>
+
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-6 text-sm font-medium text-zinc-300">
+        <a href="#experience" class="hover:text-amber-400 transition">Experience</a>
+        <a href="#projects" class="hover:text-amber-400 transition">Projects</a>
+        <a href="#skills" class="hover:text-amber-400 transition">Skills</a>
+        <a href="#education" class="hover:text-amber-400 transition">Education</a>
+        <a href="#credentials" class="hover:text-amber-400 transition">Credentials</a>
+      </nav>
+
+      <button
+        type="button"
+        onclick="window.print()"
+        class="inline-flex items-center gap-2 rounded-xl border border-amber-500/50 bg-gradient-to-r from-red-900/60 to-amber-900/40 px-3.5 py-2 text-xs sm:text-sm font-semibold text-amber-200 hover:border-amber-400 hover:from-red-800/70 hover:to-amber-700/50 transition cursor-pointer"
+      >
+        <svg class="h-4 w-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z" />
+        </svg>
+        <span>Print / PDF</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top" class="relative z-10 mx-auto max-w-6xl px-4 pt-10 pb-14 sm:px-6 lg:px-8 space-y-12">
+    <!-- Hero Section -->
+    <section class="print-surface accent-card rounded-2xl border border-obsidian-border bg-gradient-to-br from-obsidian-surface/95 via-obsidian-card/90 to-[#12090b]/95 p-6 sm:p-8 lg:p-10 shadow-2xl">
+      <div class="grid gap-8 lg:grid-cols-12 lg:items-center">
+        <!-- Left Hero Content -->
+        <div class="lg:col-span-8 space-y-5">
+          <div class="inline-flex flex-wrap items-center gap-2.5 rounded-full border border-amber-500/40 bg-red-950/50 px-3.5 py-1 text-xs font-medium text-amber-300">
+            <span class="h-2 w-2 rounded-full bg-amber-400 shadow-[0_0_8px_#fbbf24]"></span>
+            <span>BCA 3rd Year (5th Sem Completed)</span>
+            <span class="text-red-500">|</span>
+            <span>2nd Year: 8.25 / 10.00 SGPA</span>
+          </div>
+
+          <h1 class="font-display text-3xl sm:text-4xl lg:text-[2.8rem] font-bold leading-tight tracking-tight bg-gradient-to-r from-amber-200 via-amber-400 to-red-500 bg-clip-text text-transparent">
+            Qureshi Abdul Imran Abdul Gaffar
+          </h1>
+
+          <!-- Animated Typing Tagline -->
+          <div class="flex items-center gap-2 text-sm sm:text-base font-medium text-amber-300 min-h-[1.75rem]">
+            <span class="text-red-500 font-display font-bold">&rsaquo;</span>
+            <span id="typed-role"></span>
+            <span class="typing-caret inline-block h-4 w-0.5 bg-amber-400"></span>
+          </div>
+
+          <p class="text-sm sm:text-base leading-relaxed text-zinc-300 max-w-2xl">
+            BCA final-year student (5th semester completed, 2nd Year SGPA: 8.25/10.00) with hands-on experience in workstation hardware/software troubleshooting, structured documentation, Python scripting, and peer-to-peer networking projects. Reliable under deadlines, disciplined with SOPs, and eager to explore new technologies.
+          </p>
+
+          <!-- Contact Links + Quick Copy Controls -->
+          <div class="flex flex-wrap items-center gap-3 pt-2 text-sm">
+            <!-- Phone + Copy -->
+            <div class="inline-flex items-center rounded-xl border border-obsidian-border bg-obsidian-bg/80 overflow-hidden hover:border-amber-400/60 transition">
+              <a
+                href="tel:9765170085"
+                class="inline-flex items-center gap-2 px-3.5 py-2 text-zinc-200 hover:text-amber-300 transition"
+              >
+                <svg class="h-4 w-4 text-amber-400" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M6.62 10.79a15.053 15.053 0 0 0 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
+                </svg>
+                <span>9765170085</span>
+              </a>
+              <button
+                type="button"
+                data-copy="9765170085"
+                data-label="Phone number"
+                class="no-print copy-btn border-l border-obsidian-border px-2.5 py-2 text-xs font-semibold text-amber-400 hover:bg-amber-500/15 hover:text-amber-200 transition cursor-pointer"
+                aria-label="Copy phone number"
+              >
+                Copy
+              </button>
+            </div>
+
+            <!-- Email + Copy -->
+            <div class="inline-flex items-center rounded-xl border border-obsidian-border bg-obsidian-bg/80 overflow-hidden hover:border-amber-400/60 transition">
+              <a
+                href="mailto:imranqureshi8005@gmail.com"
+                class="inline-flex items-center gap-2 px-3.5 py-2 text-zinc-200 hover:text-amber-300 transition"
+              >
+                <svg class="h-4 w-4 text-amber-400" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z" />
+                </svg>
+                <span>imranqureshi8005@gmail.com</span>
+              </a>
+              <button
+                type="button"
+                data-copy="imranqureshi8005@gmail.com"
+                data-label="Email address"
+                class="no-print copy-btn border-l border-obsidian-border px-2.5 py-2 text-xs font-semibold text-amber-400 hover:bg-amber-500/15 hover:text-amber-200 transition cursor-pointer"
+                aria-label="Copy email address"
+              >
+                Copy
+              </button>
+            </div>
+
+            <!-- GitHub -->
+            <a
+              href="https://github.com/ashboard"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-xl border border-obsidian-border bg-obsidian-bg/80 px-3.5 py-2 text-zinc-200 hover:border-amber-400/60 hover:text-amber-300 transition"
+            >
+              <svg class="h-4 w-4 text-amber-400" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+              </svg>
+              <span>GitHub</span>
+            </a>
+
+            <!-- LinkedIn -->
+            <a
+              href="https://www.linkedin.com/in/imranqureshi-code/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-xl border border-obsidian-border bg-obsidian-bg/80 px-3.5 py-2 text-zinc-200 hover:border-amber-400/60 hover:text-amber-300 transition"
+            >
+              <svg class="h-4 w-4 text-amber-400" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19ZM8.34 17.34V10.67H6.12V17.34H8.34ZM7.23 9.76C8.01 9.76 8.49 9.24 8.49 8.59C8.48 7.93 8.01 7.42 7.25 7.42C6.49 7.42 6 7.93 6 8.59C6 9.24 6.47 9.76 7.22 9.76H7.23ZM18 17.34V13.56C18 11.53 16.92 10.59 15.48 10.59C14.32 10.59 13.8 11.23 13.51 11.68V10.67H11.29C11.32 11.27 11.29 17.34 11.29 17.34H13.51V13.62C13.51 13.42 13.52 13.22 13.58 13.08C13.74 12.68 14.1 12.27 14.71 12.27C15.5 12.27 15.82 12.87 15.82 13.75V17.34H18Z" />
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Animated Geometric Ring Centerpiece -->
+        <div class="no-print lg:col-span-4 flex flex-col items-center justify-center py-2">
+          <div class="relative flex h-52 w-52 sm:h-56 sm:w-56 items-center justify-center">
+            <div class="ring-outer absolute inset-0 rounded-full border-2 border-dashed border-amber-500/45"></div>
+            <div class="ring-mid absolute inset-3 rounded-full border-4 border-transparent border-t-red-600/80 border-b-amber-400/80"></div>
+            <div class="ring-inner absolute inset-7 rounded-full border-2 border-sky-400/40 border-l-amber-400/70 border-r-red-500/70"></div>
+            <div class="absolute inset-11 rounded-full border-2 border-amber-500/60 bg-gradient-to-br from-[#2a1215] to-[#09090b] shadow-inner"></div>
+            <div class="core-glow relative flex h-20 w-20 items-center justify-center rounded-full border-2 border-sky-200 bg-gradient-to-br from-white via-sky-300 to-sky-500">
+              <div class="h-10 w-10 rounded-full border-2 border-sky-900/50 bg-white/90 shadow-inner"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="reveal space-y-5">
+      <div class="flex items-center justify-between border-b border-obsidian-border pb-2.5">
+        <h2 class="font-display text-xl sm:text-2xl font-bold tracking-tight text-amber-400">Experience</h2>
+      </div>
+
+      <div class="grid gap-5 md:grid-cols-2">
+        <article class="print-surface accent-card rounded-2xl border border-obsidian-border bg-obsidian-surface/90 p-6 space-y-3">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <h3 class="text-lg font-bold text-white">Bytes Institute (MKCL) — Authorized Learning Center</h3>
+              <p class="text-sm font-medium text-amber-400">Computer Operator &amp; MS-CIT Learning Facilitator</p>
+            </div>
+            <span class="rounded-lg border border-red-800/70 bg-red-950/50 px-2.5 py-1 text-xs text-amber-200">
+              Biloli, MH • 1 Year
+            </span>
+          </div>
+          <ul class="space-y-2 text-sm text-zinc-300 list-disc pl-5">
+            <li>Diagnosed and resolved hardware and software faults across lab workstations to maintain uninterrupted instructional operations.</li>
+            <li>Delivered structured training in computing fundamentals and Microsoft Office (Word, Excel, PowerPoint) for MKCL MS-CIT cohorts.</li>
+          </ul>
+        </article>
+
+        <article class="print-surface accent-card rounded-2xl border border-obsidian-border bg-obsidian-surface/90 p-6 space-y-3">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <h3 class="text-lg font-bold text-white">MellowMoon SoftTech — AI &amp; Software Development</h3>
+              <p class="text-sm font-medium text-amber-400">AI Intern (Training)</p>
+            </div>
+            <span class="rounded-lg border border-red-800/70 bg-red-950/50 px-2.5 py-1 text-xs text-amber-200">
+              Remote / Hybrid • 2026–Present
+            </span>
+          </div>
+          <ul class="space-y-2 text-sm text-zinc-300 list-disc pl-5">
+            <li>Built Python utilities and automated workflows for structured data extraction and validation.</li>
+            <li>Applied schema-aware checks and clear documentation standards across collaborative technical tasks.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="reveal space-y-5">
+      <div class="flex items-center justify-between border-b border-obsidian-border pb-2.5">
+        <h2 class="font-display text-xl sm:text-2xl font-bold tracking-tight text-amber-400">Projects</h2>
+      </div>
+
+      <div class="grid gap-5 md:grid-cols-2">
+        <article class="print-surface accent-card rounded-2xl border border-obsidian-border bg-obsidian-surface/90 p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="text-lg font-bold text-white">SwiftDrop Pro</h3>
+              <span class="rounded-lg border border-amber-500/40 bg-amber-500/10 px-2.5 py-0.5 text-xs font-medium text-amber-300">2026</span>
+            </div>
+            <p class="text-sm text-zinc-300 leading-relaxed">
+              Built a cross-platform file-transfer application supporting local peer-to-peer streaming across mobile devices. Focused on connection stability, predictable transfers, and clear operational UX.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs text-amber-200">
+            <span class="rounded-md border border-obsidian-border bg-obsidian-card px-2.5 py-1">Networking</span>
+            <span class="rounded-md border border-obsidian-border bg-obsidian-card px-2.5 py-1">Cross-Platform File Sharing</span>
+          </div>
+        </article>
+
+        <article class="print-surface accent-card rounded-2xl border border-obsidian-border bg-obsidian-surface/90 p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="text-lg font-bold text-white">ScholarSQL</h3>
+              <span class="rounded-lg border border-amber-500/40 bg-amber-500/10 px-2.5 py-0.5 text-xs font-medium text-amber-300">Aug 2026</span>
+            </div>
+            <p class="text-sm text-zinc-300 leading-relaxed">
+              Engineered a natural-language-to-SQL engine with validation and clarification logic to reduce errors and improve reliability.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs text-amber-200">
+            <span class="rounded-md border border-obsidian-border bg-obsidian-card px-2.5 py-1">Python</span>
+            <span class="rounded-md border border-obsidian-border bg-obsidian-card px-2.5 py-1">Streamlit</span>
+            <span class="rounded-md border border-obsidian-border bg-obsidian-card px-2.5 py-1">Gemini API</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Technical Skills Section (NO SQL, HTML, or CSS) -->
+    <section id="skills" class="reveal space-y-5">
+      <div class="flex items-center justify-between border-b border-obsidian-border pb-2.5">
+        <h2 class="font-display text-xl sm:text-2xl font-bold tracking-tight text-amber-400">Technical Skills</h2>
+      </div>
+
+      <div class="grid gap-4 md:grid-cols-2">
+        <div class="print-surface accent-card rounded-2xl border border-obsidian-border bg-obsidian-surface/90 p-5 space-y-3">
+          <h3 class="font-display text-xs font-bold uppercase tracking-wider text-amber-400">Operations &amp; Diagnostics</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="rounded-lg border border-obsidian-border bg-obsidian-card px-3 py-1.5 text-sm text-zinc-100">Workstation Hardware/Software Troubleshooting</span>
+            <span class="rounded-lg border border-obsidian-border bg-obsidian-card px-3 py-1.5 text-sm text-zinc-100">Preventive Lab Checks</span>
+            <span class="rounded-lg border border-obsidian-border bg-obsidian-card px-3 py-1.5 text-sm text-zinc-100">Incident Documentation</span>
+            <span class="rounded-lg border border-obsidian-border bg-obsidian-card px-3 py-1.5 text-sm text-zinc-100">MS Excel Reporting</span>
+            <span class="rounded-lg border border-obsidian-border bg-obsidian-card px-3 py-1.5 text-sm text-zinc-100">Typing (English 40 WPM, Marathi 30 WPM)</span>
+          </div>
+        </div>
+
+        <div class="print-surface accent-card rounded-2xl border border-obsidian-border bg-obsidian-surface/90 p-5 space-y-3">
+          <h3 class="font-display text-xs font-bold uppercase tracking-wider text-amber-400">Networking &amp; OS Fundamentals</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="rounded-lg border border-obsidian-border bg-obsidian-card px-3 py-1.5 text-sm text-zinc-100">Peer-to-Peer File Transfer Concepts</span>
+            <span class="rounded-lg border border-obsidian-border bg-obsidian-card px-3 py-1.5 text-sm text-zinc-100">Windows &amp; Basic Computing Fundamentals</span>
+            <span class="rounded-lg border border-obsidian-border bg-obsidian-card px-3 py-1.5 text-sm text-zinc-100">MS-CIT</span>
+          </div>
+        </div>
+
+        <div class="print-surface accent-card rounded-2xl border border-obsidian-border bg-obsidian-surface/90 p-5 space-y-3">
+          <h3 class="font-display text-xs font-bold uppercase tracking-wider text-amber-400">Programming</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="rounded-lg border border-amber-500/40 bg-red-950/40 px-3.5 py-1.5 text-sm font-medium text-amber-200">Python</span>
+          </div>
+        </div>
+
+        <div class="print-surface accent-card rounded-2xl border border-obsidian-border bg-obsidian-surface/90 p-5 space-y-3">
+          <h3 class="font-display text-xs font-bold uppercase tracking-wider text-amber-400">Languages</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="rounded-lg border border-obsidian-border bg-obsidian-card px-3 py-1.5 text-sm text-zinc-100">English</span>
+            <span class="rounded-lg border border-obsidian-border bg-obsidian-card px-3 py-1.5 text-sm text-zinc-100">Hindi</span>
+            <span class="rounded-lg border border-obsidian-border bg-obsidian-card px-3 py-1.5 text-sm text-zinc-100">Marathi</span>
+            <span class="rounded-lg border border-obsidian-border bg-obsidian-card px-3 py-1.5 text-sm text-zinc-100">Urdu</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="reveal space-y-5">
+      <div class="flex items-center justify-between border-b border-obsidian-border pb-2.5">
+        <h2 class="font-display text-xl sm:text-2xl font-bold tracking-tight text-amber-400">Education</h2>
+      </div>
+
+      <!-- Desktop Table -->
+      <div class="print-surface accent-card hidden md:block overflow-hidden rounded-2xl border border-obsidian-border bg-obsidian-surface/90">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-obsidian-border bg-red-950/40 font-display text-xs uppercase tracking-wider text-amber-400">
+              <th class="px-5 py-3.5 font-semibold">Institution</th>
+              <th class="px-5 py-3.5 font-semibold">Qualification</th>
+              <th class="px-5 py-3.5 font-semibold">Score</th>
+              <th class="px-5 py-3.5 font-semibold">Year</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-obsidian-border/70 text-sm text-zinc-200">
+            <tr>
+              <td class="px-5 py-4 font-semibold text-white">SSBES' Institute of Technology &amp; Management, Nanded</td>
+              <td class="px-5 py-4">BCA (3rd Year, 5th Sem Completed)</td>
+              <td class="px-5 py-4 text-amber-300 font-medium">2nd Year: 8.25 / 10.00 SGPA</td>
+              <td class="px-5 py-4">2024–2027 (Expected)</td>
+            </tr>
+            <tr>
+              <td class="px-5 py-4 font-semibold text-white">Millennium Public School &amp; Junior College, Naigaon</td>
+              <td class="px-5 py-4">HSC (Class XII, Maharashtra State Board)</td>
+              <td class="px-5 py-4">77.50%</td>
+              <td class="px-5 py-4">2023–2024</td>
+            </tr>
+            <tr>
+              <td class="px-5 py-4 font-semibold text-white">Vijay Patne Memorial School, Biloli</td>
+              <td class="px-5 py-4">SSC (Class X, Maharashtra State Board)</td>
+              <td class="px-5 py-4">88.00%</td>
+              <td class="px-5 py-4">2021–2022</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Mobile Cards -->
+      <div class="grid gap-4 md:hidden">
+        <div class="print-surface accent-card rounded-2xl border border-obsidian-border bg-obsidian-surface/90 p-5 space-y-1.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-amber-300 font-medium">
+            <span>2024–2027 (Expected)</span>
+            <span>2nd Year: 8.25 / 10.00 SGPA</span>
+          </div>
+          <h3 class="text-base font-bold text-white">SSBES' Institute of Technology &amp; Management, Nanded</h3>
+          <p class="text-sm text-zinc-300">BCA (3rd Year, 5th Sem Completed)</p>
+        </div>
+
+        <div class="print-surface accent-card rounded-2xl border border-obsidian-border bg-obsidian-surface/90 p-5 space-y-1.5">
+          <div class="flex items-center justify-between gap-2 text-xs text-zinc-400 font-medium">
+            <span>2023–2024</span>
+            <span>77.50%</span>
+          </div>
+          <h3 class="text-base font-bold text-white">Millennium Public School &amp; Junior College, Naigaon</h3>
+          <p class="text-sm text-zinc-300">HSC (Class XII, Maharashtra State Board)</p>
+        </div>
+
+        <div class="print-surface accent-card rounded-2xl border border-obsidian-border bg-obsidian-surface/90 p-5 space-y-1.5">
+          <div class="flex items-center justify-between gap-2 text-xs text-zinc-400 font-medium">
+            <span>2021–2022</span>
+            <span>88.00%</span>
+          </div>
+          <h3 class="text-base font-bold text-white">Vijay Patne Memorial School, Biloli</h3>
+          <p class="text-sm text-zinc-300">SSC (Class X, Maharashtra State Board)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certifications & Co-Curricular -->
+    <section id="credentials" class="reveal space-y-5">
+      <div class="flex items-center justify-between border-b border-obsidian-border pb-2.5">
+        <h2 class="font-display text-xl sm:text-2xl font-bold tracking-tight text-amber-400">Certifications &amp; Co-Curricular</h2>
+      </div>
+
+      <div class="grid gap-5 md:grid-cols-2">
+        <div class="print-surface accent-card rounded-2xl border border-obsidian-border bg-obsidian-surface/90 p-6 space-y-3">
+          <h3 class="font-display text-xs font-bold uppercase tracking-wider text-amber-400">Certifications</h3>
+          <ul class="space-y-2 text-sm text-zinc-200 list-disc pl-5">
+            <li>Certified MS-CIT Learning Facilitator (MKCL OnCET); Diploma in Programming</li>
+          </ul>
+        </div>
+
+        <div class="print-surface accent-card rounded-2xl border border-obsidian-border bg-obsidian-surface/90 p-6 space-y-3">
+          <h3 class="font-display text-xs font-bold uppercase tracking-wider text-amber-400">Co-Curricular &amp; Interests</h3>
+          <ul class="space-y-2 text-sm text-zinc-200 list-disc pl-5">
+            <li>Regional Rubik's Cube speed competitions; institutional Kabaddi, Chess, and GK Quiz representation; exploring new technologies, experimenting with troubleshooting tricks, and testing software.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function initPortfolio() {
+      // 1. Typing subtitle effect
+      const phrases = [
+        'BCA Final-Year Student',
+        'IT Operations & Diagnostics',
+        'Python & Networking Enthusiast'
+      ];
+      const typedEl = document.getElementById('typed-role');
+      let pIdx = 0;
+      let cIdx = 0;
+      let deleting = false;
+
+      function tickType() {
+        if (!typedEl) return;
+        const current = phrases[pIdx];
+        if (!deleting) {
+          typedEl.textContent = current.slice(0, ++cIdx);
+          if (cIdx === current.length) {
+            deleting = true;
+            setTimeout(tickType, 1800);
+            return;
+          }
+          setTimeout(tickType, 48);
+        } else {
+          typedEl.textContent = current.slice(0, --cIdx);
+          if (cIdx === 0) {
+            deleting = false;
+            pIdx = (pIdx + 1) % phrases.length;
+            setTimeout(tickType, 320);
+            return;
+          }
+          setTimeout(tickType, 26);
+        }
+      }
+      tickType();
+
+      // 2. Scroll reveal animations
+      const reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        reveals.forEach((el) => observer.observe(el));
+      } else {
+        reveals.forEach((el) => el.classList.add('visible'));
+      }
+
+      // 3. Subtle floating crimson/gold embers
+      const embersLayer = document.getElementById('embers-layer');
+      if (embersLayer && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        const colors = ['#fbbf24', '#f59e0b', '#dc2626', '#38bdf8'];
+        for (let i = 0; i < 16; i++) {
+          const dot = document.createElement('span');
+          const size = Math.random() * 3 + 2;
+          dot.className = 'ember';
+          dot.style.width = `${size}px`;
+          dot.style.height = `${size}px`;
+          dot.style.left = `${Math.random() * 100}vw`;
+          dot.style.backgroundColor = colors[i % colors.length];
+          dot.style.boxShadow = `0 0 8px ${colors[i % colors.length]}`;
+          dot.style.animationDuration = `${11 + Math.random() * 12}s`;
+          dot.style.animationDelay = `${Math.random() * 10}s`;
+          embersLayer.appendChild(dot);
+        }
+      }
+
+      // 4. Copy-to-clipboard with iframe fallback & toast feedback
+      const toast = document.getElementById('toast');
+      let toastTimer = null;
+
+      function showToast(message) {
+        if (!toast) return;
+        toast.textContent = message;
+        toast.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+        toast.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove('opacity-100', 'translate-y-0');
+          toast.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
+        }, 2200);
+      }
+
+      function fallbackCopy(text) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        document.body.removeChild(textarea);
+        return ok;
+      }
+
+      document.querySelectorAll('.copy-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = btn.getAttribute('data-copy') || '';
+          const label = btn.getAttribute('data-label') || 'Contact info';
+          const ok = fallbackCopy(val);
+          showToast(ok ? `${label} copied!` : `Could not copy ${label}`);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
